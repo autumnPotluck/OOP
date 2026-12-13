@@ -58,23 +58,26 @@ loadScripts(document, 'script');</script>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
 <li><a href="#%3Cinit%3E()" tabindex="0">AbstractGraph()</a></li>
+<li><a href="#%3Cinit%3E(java.util.Comparator)" tabindex="0">AbstractGraph(Comparator)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
-<li><a href="#addVertex(java.lang.String)" tabindex="0">addVertex(String)</a></li>
-<li><a href="#removeVertex(java.lang.String)" tabindex="0">removeVertex(String)</a></li>
-<li><a href="#addEdge(java.lang.String,java.lang.String)" tabindex="0">addEdge(String, String)</a></li>
-<li><a href="#removeEdge(java.lang.String,java.lang.String)" tabindex="0">removeEdge(String, String)</a></li>
-<li><a href="#hasVertex(java.lang.String)" tabindex="0">hasVertex(String)</a></li>
-<li><a href="#hasEdge(java.lang.String,java.lang.String)" tabindex="0">hasEdge(String, String)</a></li>
+<li><a href="#getVertexComparator()" tabindex="0">getVertexComparator()</a></li>
+<li><a href="#getEdgeComparator()" tabindex="0">getEdgeComparator()</a></li>
+<li><a href="#addVertex(V)" tabindex="0">addVertex(V)</a></li>
+<li><a href="#removeVertex(V)" tabindex="0">removeVertex(V)</a></li>
+<li><a href="#addEdge(V,V)" tabindex="0">addEdge(V, V)</a></li>
+<li><a href="#removeEdge(V,V)" tabindex="0">removeEdge(V, V)</a></li>
+<li><a href="#hasVertex(V)" tabindex="0">hasVertex(V)</a></li>
+<li><a href="#hasEdge(V,V)" tabindex="0">hasEdge(V, V)</a></li>
 <li><a href="#equals(java.lang.Object)" tabindex="0">equals(Object)</a></li>
 <li><a href="#hashCode()" tabindex="0">hashCode()</a></li>
 <li><a href="#toString()" tabindex="0">toString()</a></li>
-<li><a href="#doAddVertex(java.lang.String)" tabindex="0">doAddVertex(String)</a></li>
-<li><a href="#doRemoveVertex(java.lang.String)" tabindex="0">doRemoveVertex(String)</a></li>
-<li><a href="#doAddEdge(java.lang.String,java.lang.String)" tabindex="0">doAddEdge(String, String)</a></li>
-<li><a href="#doRemoveEdge(java.lang.String,java.lang.String)" tabindex="0">doRemoveEdge(String, String)</a></li>
+<li><a href="#doAddVertex(V)" tabindex="0">doAddVertex(V)</a></li>
+<li><a href="#doRemoveVertex(V)" tabindex="0">doRemoveVertex(V)</a></li>
+<li><a href="#doAddEdge(V,V)" tabindex="0">doAddEdge(V, V)</a></li>
+<li><a href="#doRemoveEdge(V,V)" tabindex="0">doRemoveEdge(V, V)</a></li>
 </ol>
 </li>
 </ol>
@@ -82,25 +85,29 @@ loadScripts(document, 'script');</script>
 <main role="main">
 <!-- ======== START OF CLASS DATA ======== -->
 <div class="header">
-<h1 title="Class AbstractGraph" class="title">Class AbstractGraph</h1>
+<h1 title="Class AbstractGraph" class="title">Class AbstractGraph&lt;V&gt;</h1>
 </div>
 <div class="inheritance" title="Inheritance Tree"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">java.lang.Object</a>
-<div class="inheritance">ru.nsu.govorukhina.task121.AbstractGraph</div>
+<div class="inheritance">ru.nsu.govorukhina.task121.AbstractGraph&lt;V&gt;</div>
 </div>
 <section class="class-description" id="class-description">
 <dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><span id="type-param-V"><code>V</code> - the vertex type</span></dd>
+</dl>
+<dl class="notes">
 <dt>All Implemented Interfaces:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Iterable.html" title="class or interface in java.lang" class="external-link">Iterable</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;, <a href="Graph.html" title="interface in ru.nsu.govorukhina.task121">Graph</a></code></dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Iterable.html" title="class or interface in java.lang" class="external-link">Iterable</a>&lt;V&gt;, <a href="Graph.html" title="interface in ru.nsu.govorukhina.task121">Graph</a>&lt;V&gt;</code></dd>
 </dl>
 <dl class="notes">
 <dt>Direct Known Subclasses:</dt>
-<dd><code><a href="AdjacencyListGraph.html" title="class in ru.nsu.govorukhina.task121">AdjacencyListGraph</a></code></dd>
+<dd><code><a href="AdjacencyListGraph.html" title="class in ru.nsu.govorukhina.task121">AdjacencyListGraph</a>, <a href="AdjacencyMatrixGraph.html" title="class in ru.nsu.govorukhina.task121">AdjacencyMatrixGraph</a>, <a href="IncidenceMatrixGraph.html" title="class in ru.nsu.govorukhina.task121">IncidenceMatrixGraph</a></code></dd>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public abstract class </span><span class="element-name type-name-label">AbstractGraph</span>
+<div class="type-signature"><span class="modifiers">public abstract class </span><span class="element-name type-name-label">AbstractGraph&lt;V&gt;</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
-implements <a href="Graph.html" title="interface in ru.nsu.govorukhina.task121">Graph</a></span></div>
+implements <a href="Graph.html" title="interface in ru.nsu.govorukhina.task121">Graph</a>&lt;V&gt;</span></div>
 <div class="block">Implements the behavior of Graph representation.</div>
 </div>
 </section>
@@ -111,11 +118,16 @@ implements <a href="Graph.html" title="interface in ru.nsu.govorukhina.task121">
 <section class="constructor-summary" id="constructor-summary">
 <h2>Constructor Summary</h2>
 <div class="caption"><span>Constructors</span></div>
-<div class="summary-table two-column-summary">
-<div class="table-header col-first">Constructor</div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier</div>
+<div class="table-header col-second">Constructor</div>
 <div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>protected </code></div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">AbstractGraph</a>()</code></div>
 <div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>protected </code></div>
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(java.util.Comparator)" class="member-name-link">AbstractGraph</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Comparator.html" title="class or interface in java.util" class="external-link">Comparator</a>&lt;<a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&gt;&nbsp;vertexComparator)</code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
 </div>
 </section>
 </li>
@@ -131,35 +143,35 @@ implements <a href="Graph.html" title="interface in ru.nsu.govorukhina.task121">
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addEdge(java.lang.String,java.lang.String)" class="member-name-link">addEdge</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;from,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;to)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addEdge(V,V)" class="member-name-link">addEdge</a><wbr>(<a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&nbsp;from,
+ <a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&nbsp;to)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Adds a directed edge, adds missing endpoints.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addVertex(java.lang.String)" class="member-name-link">addVertex</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;vertex)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addVertex(V)" class="member-name-link">addVertex</a><wbr>(<a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&nbsp;vertex)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Adds a vertex to the graph.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>protected abstract void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#doAddEdge(java.lang.String,java.lang.String)" class="member-name-link">doAddEdge</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;from,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;to)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#doAddEdge(V,V)" class="member-name-link">doAddEdge</a><wbr>(<a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&nbsp;from,
+ <a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&nbsp;to)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Adds a directed edge whose endpoints are known to be non-null.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>protected abstract void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#doAddVertex(java.lang.String)" class="member-name-link">doAddVertex</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;vertex)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#doAddVertex(V)" class="member-name-link">doAddVertex</a><wbr>(<a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&nbsp;vertex)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Adds a vertex that is known to be non-null and not yet present.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>protected abstract void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#doRemoveEdge(java.lang.String,java.lang.String)" class="member-name-link">doRemoveEdge</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;from,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;to)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#doRemoveEdge(V,V)" class="member-name-link">doRemoveEdge</a><wbr>(<a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&nbsp;from,
+ <a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&nbsp;to)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Removes a directed edge whose endpoints are known to be non-null.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>protected abstract void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#doRemoveVertex(java.lang.String)" class="member-name-link">doRemoveVertex</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;vertex)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#doRemoveVertex(V)" class="member-name-link">doRemoveVertex</a><wbr>(<a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&nbsp;vertex)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Removes a vertex that is known to be non-null.</div>
 </div>
@@ -169,9 +181,15 @@ implements <a href="Graph.html" title="interface in ru.nsu.govorukhina.task121">
 <div class="block">Compares this graph with another by their vertices and edges, ignoring the internal
 representation.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Comparator.html" title="class or interface in java.util" class="external-link">Comparator</a><wbr>&lt;<a href="Edge.html" title="class in ru.nsu.govorukhina.task121">Edge</a>&lt;<a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&gt;&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEdgeComparator()" class="member-name-link">getEdgeComparator</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Comparator.html" title="class or interface in java.util" class="external-link">Comparator</a><wbr>&lt;<a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getVertexComparator()" class="member-name-link">getVertexComparator</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasEdge(java.lang.String,java.lang.String)" class="member-name-link">hasEdge</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;from,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;to)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasEdge(V,V)" class="member-name-link">hasEdge</a><wbr>(<a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&nbsp;from,
+ <a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&nbsp;to)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns whether the given directed edge exists.</div>
 </div>
@@ -179,18 +197,18 @@ representation.</div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hashCode()" class="member-name-link">hashCode</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasVertex(java.lang.String)" class="member-name-link">hasVertex</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;vertex)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasVertex(V)" class="member-name-link">hasVertex</a><wbr>(<a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&nbsp;vertex)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns whether the given vertex exists.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#removeEdge(java.lang.String,java.lang.String)" class="member-name-link">removeEdge</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;from,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;to)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#removeEdge(V,V)" class="member-name-link">removeEdge</a><wbr>(<a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&nbsp;from,
+ <a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&nbsp;to)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Removes the directed edge.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#removeVertex(java.lang.String)" class="member-name-link">removeVertex</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;vertex)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#removeVertex(V)" class="member-name-link">removeVertex</a><wbr>(<a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&nbsp;vertex)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Removes a vertex and every edge incident to it.</div>
 </div>
@@ -205,7 +223,7 @@ representation.</div>
 <code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#clone()" title="class or interface in java.lang" class="external-link">clone</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#finalize()" title="class or interface in java.lang" class="external-link">finalize</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#getClass()" title="class or interface in java.lang" class="external-link">getClass</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notify()" title="class or interface in java.lang" class="external-link">notify</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notifyAll()" title="class or interface in java.lang" class="external-link">notifyAll</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait()" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long)" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long,int)" title="class or interface in java.lang" class="external-link">wait</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-ru.nsu.govorukhina.task121.Graph">Methods inherited from interface&nbsp;<a href="Graph.html#method-summary" title="interface in ru.nsu.govorukhina.task121">Graph</a></h3>
-<code><a href="Graph.html#clear()" title="clear()">clear</a>, <a href="Graph.html#edgeCount()" title="edgeCount()">edgeCount</a>, <a href="Graph.html#getEdges()" title="getEdges()">getEdges</a>, <a href="Graph.html#getNeighbors(java.lang.String)" title="getNeighbors(String)">getNeighbors</a>, <a href="Graph.html#getVertices()" title="getVertices()">getVertices</a>, <a href="Graph.html#iterator()" title="iterator()">iterator</a>, <a href="Graph.html#vertexCount()" title="vertexCount()">vertexCount</a></code></div>
+<code><a href="Graph.html#clear()" title="clear()">clear</a>, <a href="Graph.html#edgeCount()" title="edgeCount()">edgeCount</a>, <a href="Graph.html#getEdges()" title="getEdges()">getEdges</a>, <a href="Graph.html#getNeighbors(V)" title="getNeighbors(V)">getNeighbors</a>, <a href="Graph.html#getVertices()" title="getVertices()">getVertices</a>, <a href="Graph.html#iterator()" title="iterator()">iterator</a>, <a href="Graph.html#topologicalSort()" title="topologicalSort()">topologicalSort</a>, <a href="Graph.html#topologicalSort(ru.nsu.govorukhina.task121.TopologicalSorter)" title="topologicalSort(TopologicalSorter)">topologicalSort</a>, <a href="Graph.html#vertexCount()" title="vertexCount()">vertexCount</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-java.lang.Iterable">Methods inherited from interface&nbsp;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Iterable.html#method-summary" title="class or interface in java.lang" class="external-link">Iterable</a></h3>
 <code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Iterable.html#forEach(java.util.function.Consumer)" title="class or interface in java.lang" class="external-link">forEach</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Iterable.html#spliterator()" title="class or interface in java.lang" class="external-link">spliterator</a></code></div>
@@ -224,7 +242,15 @@ representation.</div>
 <section class="detail" id="&lt;init&gt;()">
 <h3>AbstractGraph</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">AbstractGraph</span>()</div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name">AbstractGraph</span>()</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="&lt;init&gt;(java.util.Comparator)">
+<h3>AbstractGraph</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name">AbstractGraph</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Comparator.html" title="class or interface in java.util" class="external-link">Comparator</a>&lt;<a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&gt;&nbsp;vertexComparator)</span></div>
 </div>
 </section>
 </li>
@@ -237,14 +263,30 @@ representation.</div>
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="addVertex(java.lang.String)">
-<h3>addVertex</h3>
+<section class="detail" id="getVertexComparator()">
+<h3>getVertexComparator</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addVertex</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;vertex)</span></div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Comparator.html" title="class or interface in java.util" class="external-link">Comparator</a>&lt;<a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&gt;</span>&nbsp;<span class="element-name">getVertexComparator</span>()</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getEdgeComparator()">
+<h3>getEdgeComparator</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Comparator.html" title="class or interface in java.util" class="external-link">Comparator</a>&lt;<a href="Edge.html" title="class in ru.nsu.govorukhina.task121">Edge</a>&lt;<a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&gt;&gt;</span>&nbsp;<span class="element-name">getEdgeComparator</span>()</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="addVertex(V)">
+<h3 id="addVertex(java.lang.Object)">addVertex</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addVertex</span><wbr><span class="parameters">(<a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&nbsp;vertex)</span></div>
 <div class="block">Adds a vertex to the graph.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
-<dd><code><a href="Graph.html#addVertex(java.lang.String)">addVertex</a></code>&nbsp;in interface&nbsp;<code><a href="Graph.html" title="interface in ru.nsu.govorukhina.task121">Graph</a></code></dd>
+<dd><code><a href="Graph.html#addVertex(V)">addVertex</a></code>&nbsp;in interface&nbsp;<code><a href="Graph.html" title="interface in ru.nsu.govorukhina.task121">Graph</a>&lt;<a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&gt;</code></dd>
 <dt>Parameters:</dt>
 <dd><code>vertex</code> - the vertex to add</dd>
 <dt>Throws:</dt>
@@ -254,14 +296,14 @@ representation.</div>
 </section>
 </li>
 <li>
-<section class="detail" id="removeVertex(java.lang.String)">
-<h3>removeVertex</h3>
+<section class="detail" id="removeVertex(V)">
+<h3 id="removeVertex(java.lang.Object)">removeVertex</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">removeVertex</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;vertex)</span></div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">removeVertex</span><wbr><span class="parameters">(<a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&nbsp;vertex)</span></div>
 <div class="block">Removes a vertex and every edge incident to it.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
-<dd><code><a href="Graph.html#removeVertex(java.lang.String)">removeVertex</a></code>&nbsp;in interface&nbsp;<code><a href="Graph.html" title="interface in ru.nsu.govorukhina.task121">Graph</a></code></dd>
+<dd><code><a href="Graph.html#removeVertex(V)">removeVertex</a></code>&nbsp;in interface&nbsp;<code><a href="Graph.html" title="interface in ru.nsu.govorukhina.task121">Graph</a>&lt;<a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&gt;</code></dd>
 <dt>Parameters:</dt>
 <dd><code>vertex</code> - the vertex to remove</dd>
 </dl>
@@ -269,15 +311,15 @@ representation.</div>
 </section>
 </li>
 <li>
-<section class="detail" id="addEdge(java.lang.String,java.lang.String)">
-<h3>addEdge</h3>
+<section class="detail" id="addEdge(V,V)">
+<h3 id="addEdge(java.lang.Object,java.lang.Object)">addEdge</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addEdge</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;from,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;to)</span></div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addEdge</span><wbr><span class="parameters">(<a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&nbsp;from,
+ <a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&nbsp;to)</span></div>
 <div class="block">Adds a directed edge, adds missing endpoints.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
-<dd><code><a href="Graph.html#addEdge(java.lang.String,java.lang.String)">addEdge</a></code>&nbsp;in interface&nbsp;<code><a href="Graph.html" title="interface in ru.nsu.govorukhina.task121">Graph</a></code></dd>
+<dd><code><a href="Graph.html#addEdge(V,V)">addEdge</a></code>&nbsp;in interface&nbsp;<code><a href="Graph.html" title="interface in ru.nsu.govorukhina.task121">Graph</a>&lt;<a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&gt;</code></dd>
 <dt>Parameters:</dt>
 <dd><code>from</code> - the source vertex</dd>
 <dd><code>to</code> - the target vertex</dd>
@@ -288,15 +330,15 @@ representation.</div>
 </section>
 </li>
 <li>
-<section class="detail" id="removeEdge(java.lang.String,java.lang.String)">
-<h3>removeEdge</h3>
+<section class="detail" id="removeEdge(V,V)">
+<h3 id="removeEdge(java.lang.Object,java.lang.Object)">removeEdge</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">removeEdge</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;from,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;to)</span></div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">removeEdge</span><wbr><span class="parameters">(<a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&nbsp;from,
+ <a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&nbsp;to)</span></div>
 <div class="block">Removes the directed edge.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
-<dd><code><a href="Graph.html#removeEdge(java.lang.String,java.lang.String)">removeEdge</a></code>&nbsp;in interface&nbsp;<code><a href="Graph.html" title="interface in ru.nsu.govorukhina.task121">Graph</a></code></dd>
+<dd><code><a href="Graph.html#removeEdge(V,V)">removeEdge</a></code>&nbsp;in interface&nbsp;<code><a href="Graph.html" title="interface in ru.nsu.govorukhina.task121">Graph</a>&lt;<a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&gt;</code></dd>
 <dt>Parameters:</dt>
 <dd><code>from</code> - the source vertex</dd>
 <dd><code>to</code> - the target vertex</dd>
@@ -305,14 +347,14 @@ representation.</div>
 </section>
 </li>
 <li>
-<section class="detail" id="hasVertex(java.lang.String)">
-<h3>hasVertex</h3>
+<section class="detail" id="hasVertex(V)">
+<h3 id="hasVertex(java.lang.Object)">hasVertex</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">hasVertex</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;vertex)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">hasVertex</span><wbr><span class="parameters">(<a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&nbsp;vertex)</span></div>
 <div class="block">Returns whether the given vertex exists.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
-<dd><code><a href="Graph.html#hasVertex(java.lang.String)">hasVertex</a></code>&nbsp;in interface&nbsp;<code><a href="Graph.html" title="interface in ru.nsu.govorukhina.task121">Graph</a></code></dd>
+<dd><code><a href="Graph.html#hasVertex(V)">hasVertex</a></code>&nbsp;in interface&nbsp;<code><a href="Graph.html" title="interface in ru.nsu.govorukhina.task121">Graph</a>&lt;<a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&gt;</code></dd>
 <dt>Parameters:</dt>
 <dd><code>vertex</code> - the vertex to test</dd>
 <dt>Returns:</dt>
@@ -322,15 +364,15 @@ representation.</div>
 </section>
 </li>
 <li>
-<section class="detail" id="hasEdge(java.lang.String,java.lang.String)">
-<h3>hasEdge</h3>
+<section class="detail" id="hasEdge(V,V)">
+<h3 id="hasEdge(java.lang.Object,java.lang.Object)">hasEdge</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">hasEdge</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;from,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;to)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">hasEdge</span><wbr><span class="parameters">(<a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&nbsp;from,
+ <a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&nbsp;to)</span></div>
 <div class="block">Returns whether the given directed edge exists.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
-<dd><code><a href="Graph.html#hasEdge(java.lang.String,java.lang.String)">hasEdge</a></code>&nbsp;in interface&nbsp;<code><a href="Graph.html" title="interface in ru.nsu.govorukhina.task121">Graph</a></code></dd>
+<dd><code><a href="Graph.html#hasEdge(V,V)">hasEdge</a></code>&nbsp;in interface&nbsp;<code><a href="Graph.html" title="interface in ru.nsu.govorukhina.task121">Graph</a>&lt;<a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&gt;</code></dd>
 <dt>Parameters:</dt>
 <dd><code>from</code> - the source vertex</dd>
 <dd><code>to</code> - the target vertex</dd>
@@ -383,10 +425,10 @@ representation.</div>
 </section>
 </li>
 <li>
-<section class="detail" id="doAddVertex(java.lang.String)">
-<h3>doAddVertex</h3>
+<section class="detail" id="doAddVertex(V)">
+<h3 id="doAddVertex(java.lang.Object)">doAddVertex</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">protected abstract</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">doAddVertex</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;vertex)</span></div>
+<div class="member-signature"><span class="modifiers">protected abstract</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">doAddVertex</span><wbr><span class="parameters">(<a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&nbsp;vertex)</span></div>
 <div class="block">Adds a vertex that is known to be non-null and not yet present.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -396,10 +438,10 @@ representation.</div>
 </section>
 </li>
 <li>
-<section class="detail" id="doRemoveVertex(java.lang.String)">
-<h3>doRemoveVertex</h3>
+<section class="detail" id="doRemoveVertex(V)">
+<h3 id="doRemoveVertex(java.lang.Object)">doRemoveVertex</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">protected abstract</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">doRemoveVertex</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;vertex)</span></div>
+<div class="member-signature"><span class="modifiers">protected abstract</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">doRemoveVertex</span><wbr><span class="parameters">(<a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&nbsp;vertex)</span></div>
 <div class="block">Removes a vertex that is known to be non-null.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -409,11 +451,11 @@ representation.</div>
 </section>
 </li>
 <li>
-<section class="detail" id="doAddEdge(java.lang.String,java.lang.String)">
-<h3>doAddEdge</h3>
+<section class="detail" id="doAddEdge(V,V)">
+<h3 id="doAddEdge(java.lang.Object,java.lang.Object)">doAddEdge</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">protected abstract</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">doAddEdge</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;from,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;to)</span></div>
+<div class="member-signature"><span class="modifiers">protected abstract</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">doAddEdge</span><wbr><span class="parameters">(<a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&nbsp;from,
+ <a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&nbsp;to)</span></div>
 <div class="block">Adds a directed edge whose endpoints are known to be non-null.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -424,11 +466,11 @@ representation.</div>
 </section>
 </li>
 <li>
-<section class="detail" id="doRemoveEdge(java.lang.String,java.lang.String)">
-<h3>doRemoveEdge</h3>
+<section class="detail" id="doRemoveEdge(V,V)">
+<h3 id="doRemoveEdge(java.lang.Object,java.lang.Object)">doRemoveEdge</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">protected abstract</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">doRemoveEdge</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;from,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;to)</span></div>
+<div class="member-signature"><span class="modifiers">protected abstract</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">doRemoveEdge</span><wbr><span class="parameters">(<a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&nbsp;from,
+ <a href="#type-param-V" title="type parameter in AbstractGraph">V</a>&nbsp;to)</span></div>
 <div class="block">Removes a directed edge whose endpoints are known to be non-null.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
