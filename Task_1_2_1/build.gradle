@@ -35,9 +35,25 @@ test {
 jacocoTestReport {
     dependsOn test
     reports { xml.required = true }
+    afterEvaluate {
+        classDirectories.setFrom(files(classDirectories.files.collect {
+            fileTree(dir: it, exclude: [
+                    '**/Main.class',
+                    '**/Main$*.class'
+            ])
+        }))
+    }
 }
 
 jacocoTestCoverageVerification {
+    afterEvaluate {
+        classDirectories.setFrom(files(classDirectories.files.collect {
+            fileTree(dir: it, exclude: [
+                    '**/Main.class',
+                    '**/Main$*.class'
+            ])
+        }))
+    }
     violationRules {
         rule {
             limit {

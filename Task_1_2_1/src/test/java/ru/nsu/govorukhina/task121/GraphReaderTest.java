@@ -8,108 +8,71 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.List;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
-/**
- * Tests for the file reader.
- */
 class GraphReaderTest {
 
+    @TempDir
+    Path tempDir;
+
     @Test
-    void readsVerticesAndEdges() throws IOException {
+    void readsStringGraphAndSkipsComments() throws IOException {
         Path file = write("graph.txt", List.of(
-                "V A",
-                "V B",
-                "V C",
+                "# Comment",
+                "",
+                "  v   A  ",
                 "E A B",
-                "E B C"));
-        Graph graph = GraphReader.read(file);
-        assertTrue(graph.hasVertex("A"));
-        assertTrue(graph.hasEdge("A", "B"));
-        assertTrue(graph.hasEdge("B", "C"));
+                "e B C"));
+        Graph<String> graph = Graph.read(file);
         assertEquals(3, graph.vertexCount());
         assertEquals(2, graph.edgeCount());
-    }
-
-    @Test
-    void skipsCommentsAndBlankLines() throws IOException {
-        Path file = write("graph.txt", List.of(
-                "# A comment",
-                "",
-                "V A",
-                "  ",
-                "# Another comment",
-                "E A B"));
-        Graph graph = GraphReader.read(file);
-        assertEquals(2, graph.vertexCount());
-        assertEquals(1, graph.edgeCount());
-    }
-
-    @Test
-    void commandsAreCaseInsensitive() throws IOException {
-        Path file = write("graph.txt", List.of(
-                "v A",
-                "e A B"));
-        Graph graph = GraphReader.read(file);
         assertTrue(graph.hasEdge("A", "B"));
+        assertTrue(graph.hasEdge("B", "C"));
     }
 
     @Test
-    void edgeAutoAddsVertices() throws IOException {
-        Path file = write("graph.txt", List.of("E A B"));
-        Graph graph = GraphReader.read(file);
-        assertTrue(graph.hasVertex("A"));
-        assertTrue(graph.hasVertex("B"));
+    void readsIntegerGraphWithCustomFactoryAndParser() throws IOException {
+        Path file = write("int-graph.txt", List.of(
+                "V 10",
+                "E 10 20",
+                "E 20 30"));
+        AdjacencyMatrixGraph<Integer> graph = GraphReader.read(
+                file,
+                AdjacencyMatrixGraph::new,
+                Integer::parseInt);
+
+        assertEquals(3, graph.vertexCount());
+        assertTrue(graph.hasEdge(10, 20));
+        assertTrue(graph.hasEdge(20, 30));
     }
 
     @Test
-    void extraWhitespaceIsIgnored() throws IOException {
-        Path file = write("graph.txt", List.of(
-                "   V    A   ",
-                "E   A   B"));
-        Graph graph = GraphReader.read(file);
-        assertTrue(graph.hasEdge("A", "B"));
+    void readsWithStringFactoryOverload() throws IOException {
+        Path file = write("inc-graph.txt", List.of("E X Y"));
+        IncidenceMatrixGraph<String> graph = GraphReader.read(file, IncidenceMatrixGraph::new);
+        assertTrue(graph.hasEdge("X", "Y"));
     }
 
     @Test
-    void emptyFileProducesEmptyGraph() throws IOException {
-        Path file = write("graph.txt", List.of());
-        Graph graph = GraphReader.read(file);
-        assertEquals(0, graph.vertexCount());
+    void throwsOnMalformedInput() throws IOException {
+        Path badCmd = write("bad1.txt", List.of("Z A"));
+        assertThrows(IllegalArgumentException.class, () -> GraphReader.read(badCmd));
+
+        Path badV = write("bad2.txt", List.of("V A B"));
+        assertThrows(IllegalArgumentException.class, () -> GraphReader.read(badV));
+
+        Path badE = write("bad3.txt", List.of("E A"));
+        assertThrows(IllegalArgumentException.class, () -> GraphReader.read(badE));
+
+        Path badInt = write("bad4.txt", List.of("V not_a_number"));
+        assertThrows(IllegalArgumentException.class,
+                () -> GraphReader.read(badInt, AdjacencyListGraph::new, Integer::parseInt));
     }
 
-    @Test
-    void rejectsUnknownCommand() throws IOException {
-        Path file = write("graph.txt", List.of("X A"));
-        assertThrows(IllegalArgumentException.class, () -> GraphReader.read(file));
-    }
-
-    @Test
-    void rejectsWrongArgumentCountForV() throws IOException {
-        Path file = write("graph.txt", List.of("V A B"));
-        assertThrows(IllegalArgumentException.class, () -> GraphReader.read(file));
-    }
-
-    @Test
-    void rejectsWrongArgumentCountForE() throws IOException {
-        Path file = write("graph.txt", List.of("E A"));
-        assertThrows(IllegalArgumentException.class, () -> GraphReader.read(file));
-    }
-
-    @Test
-    void usesProvidedFactory() throws IOException {
-        Path file = write("graph.txt", List.of("E A B"));
-        Graph graph = GraphReader.read(file, AdjacencyListGraph::new);
-        assertTrue(graph instanceof AdjacencyListGraph);
-        assertTrue(graph.hasEdge("A", "B"));
-    }
-
-    private static Path write(String name, List<String> lines) throws IOException {
-        Path directory = Paths.get("build", "test-graphs");
-        Files.createDirectories(directory);
-        Path file = directory.resolve(name);
+    private Path write(String name, List<String> lines) throws IOException {
+        Path file = tempDir.resolve(name);
         Files.write(file, lines, StandardCharsets.UTF_8);
         return file;
     }

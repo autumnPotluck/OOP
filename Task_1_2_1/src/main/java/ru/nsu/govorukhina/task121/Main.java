@@ -19,16 +19,22 @@ public final class Main {
      * @throws IOException if the file cannot be read
      */
     public static void main(String[] args) throws IOException {
-        if (args.length == 0) {
-            System.err.println("Usage: Main <graph-file>");
+        if (args.length > 0) {
+            Graph<String> graph = Graph.read(Paths.get(args[0]));
+            System.out.println(graph);
+            System.out.println("Topological order: " + graph.topologicalSort());
             return;
         }
-        Graph graph = Graph.read(Paths.get(args[0]));
-        System.out.println(graph);
-        System.out.println("Vertices: " + graph.getVertices());
-        System.out.println("Edges: " + graph.getEdges());
-        for (String vertex : graph) {
-            System.out.println("Neighbors of " + vertex + ": " + graph.getNeighbors(vertex));
-        }
+
+        // E.g.
+        Graph<Integer> intGraph = new AdjacencyMatrixGraph<>();
+        intGraph.addEdge(1, 2);
+        intGraph.addEdge(1, 3);
+        intGraph.addEdge(3, 4);
+        intGraph.addEdge(2, 4);
+
+        System.out.println("Integer graph: " + intGraph);
+        System.out.println("Kahn sort: " + intGraph.topologicalSort(new KahnTopologicalSorter<>()));
+        System.out.println("DFS sort:  " + intGraph.topologicalSort(new DfsTopologicalSorter<>()));
     }
 }

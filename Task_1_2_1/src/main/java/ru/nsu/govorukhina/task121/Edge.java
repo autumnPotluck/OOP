@@ -1,17 +1,19 @@
 package ru.nsu.govorukhina.task121;
 
+import java.util.Objects;
+
 /**
  * A directed edge from one vertex to another.
  *
  * @param from the source vertex
  * @param to the target vertex
+ * @param <V> the vertex type
  */
-public record Edge(String from, String to) implements Comparable<Edge> {
+public record Edge<V>(V from, V to) {
 
-    @Override
-    public int compareTo(Edge other) {
-        int bySource = from.compareTo(other.from);
-        return bySource != 0 ? bySource : to.compareTo(other.to);
+    public Edge {
+        Objects.requireNonNull(from, "Source vertex must not be null");
+        Objects.requireNonNull(to, "Target vertex must not be null");
     }
 
     @Override

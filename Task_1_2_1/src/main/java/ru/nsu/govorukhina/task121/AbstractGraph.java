@@ -1,11 +1,46 @@
 package ru.nsu.govorukhina.task121;
 
+import java.util.Comparator;
+import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 /**
  * Implements the behavior of Graph representation.
+ *
+ * @param <V> the vertex type
  */
-public abstract class AbstractGraph implements Graph {
+public abstract class AbstractGraph<V> implements Graph<V> {
+
+    private final Comparator<V> vertexComparator;
+
+    protected AbstractGraph() {
+        this(naturalOrderComparator());
+    }
+
+    protected AbstractGraph(Comparator<V> vertexComparator) {
+        this.vertexComparator = Objects.requireNonNull(vertexComparator,
+                "Comparator must not be null");
+    }
+
+    @SuppressWarnings("unchecked")
+    private static <V> Comparator<V> naturalOrderComparator() {
+        return (a, b) -> {
+            if (a instanceof Comparable<?> comp) {
+                return ((Comparable<V>) comp).compareTo(b);
+            }
+            return a.toString().compareTo(b.toString());
+        };
+    }
+
+    protected Comparator<V> getVertexComparator() {
+        return vertexComparator;
+    }
+
+    protected Comparator<Edge<V>> getEdgeComparator() {
+        return Comparator.comparing(Edge<V>::from, vertexComparator)
+                .thenComparing(Edge<V>::to, vertexComparator);
+    }
 
     /**
      * Adds a vertex to the graph.
@@ -14,7 +49,7 @@ public abstract class AbstractGraph implements Graph {
      * @throws IllegalArgumentException if vertex is null
      */
     @Override
-    public final void addVertex(String vertex) {
+    public final void addVertex(V vertex) {
         requireNonNull(vertex);
         doAddVertex(vertex);
     }
@@ -25,7 +60,7 @@ public abstract class AbstractGraph implements Graph {
      * @param vertex the vertex to remove
      */
     @Override
-    public final void removeVertex(String vertex) {
+    public final void removeVertex(V vertex) {
         requireNonNull(vertex);
         doRemoveVertex(vertex);
     }
@@ -38,7 +73,7 @@ public abstract class AbstractGraph implements Graph {
      * @throws IllegalArgumentException if either endpoint is null
      */
     @Override
-    public final void addEdge(String from, String to) {
+    public final void addEdge(V from, V to) {
         requireNonNull(from);
         requireNonNull(to);
         doAddEdge(from, to);
@@ -51,7 +86,7 @@ public abstract class AbstractGraph implements Graph {
      * @param to the target vertex
      */
     @Override
-    public final void removeEdge(String from, String to) {
+    public final void removeEdge(V from, V to) {
         requireNonNull(from);
         requireNonNull(to);
         doRemoveEdge(from, to);
@@ -64,7 +99,7 @@ public abstract class AbstractGraph implements Graph {
      * @return {@code true} if the vertex exists
      */
     @Override
-    public boolean hasVertex(String vertex) {
+    public boolean hasVertex(V vertex) {
         return vertex != null && getVertices().contains(vertex);
     }
 
@@ -76,8 +111,8 @@ public abstract class AbstractGraph implements Graph {
      * @return {@code true} if the edge exists
      */
     @Override
-    public boolean hasEdge(String from, String to) {
-        return from != null && to != null && getEdges().contains(new Edge(from, to));
+    public boolean hasEdge(V from, V to) {
+        return from != null && to != null && getEdges().contains(new Edge<>(from, to));
     }
 
     /**
@@ -92,7 +127,7 @@ public abstract class AbstractGraph implements Graph {
         if (this == obj) {
             return true;
         }
-        if (!(obj instanceof Graph other)) {
+        if (!(obj instanceof Graph<?> other)) {
             return false;
         }
         return getVertices().equals(other.getVertices())
@@ -106,13 +141,20 @@ public abstract class AbstractGraph implements Graph {
 
     @Override
     public final String toString() {
-        String vertices = getVertices().stream().sorted().collect(Collectors.joining(", "));
-        String edges = getEdges().stream().sorted().map(Edge::toString)
+        List<V> sortedVertices = getVertices().stream()
+                .sorted(vertexComparator)
+                .toList();
+        String verticesStr = sortedVertices.stream()
+                .map(Object::toString)
                 .collect(Collectors.joining(", "));
-        return "Graph{vertices=[" + vertices + "], edges=[" + edges + "]}";
+        String edgesStr = getEdges().stream()
+                .sorted(getEdgeComparator())
+                .map(Edge::toString)
+                .collect(Collectors.joining(", "));
+        return "Graph{vertices=[" + verticesStr + "], edges=[" + edgesStr + "]}";
     }
 
-    private static void requireNonNull(String vertex) {
+    private static void requireNonNull(Object vertex) {
         if (vertex == null) {
             throw new IllegalArgumentException("Vertex name must not be null");
         }
@@ -123,14 +165,14 @@ public abstract class AbstractGraph implements Graph {
      *
      * @param vertex the vertex to add
      */
-    protected abstract void doAddVertex(String vertex);
+    protected abstract void doAddVertex(V vertex);
 
     /**
      * Removes a vertex that is known to be non-null.
      *
      * @param vertex the vertex to remove
      */
-    protected abstract void doRemoveVertex(String vertex);
+    protected abstract void doRemoveVertex(V vertex);
 
     /**
      * Adds a directed edge whose endpoints are known to be non-null.
@@ -138,7 +180,7 @@ public abstract class AbstractGraph implements Graph {
      * @param from the source vertex
      * @param to the target vertex
      */
-    protected abstract void doAddEdge(String from, String to);
+    protected abstract void doAddEdge(V from, V to);
 
     /**
      * Removes a directed edge whose endpoints are known to be non-null.
@@ -146,5 +188,5 @@ public abstract class AbstractGraph implements Graph {
      * @param from the source vertex
      * @param to the target vertex
      */
-    protected abstract void doRemoveEdge(String from, String to);
+    protected abstract void doRemoveEdge(V from, V to);
 }

@@ -7,23 +7,25 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * A directed graph with string-labeled vertices and directed edges.
+ * A directed graph with vertices of type {@code V} and directed edges.
+ *
+ * @param <V> the vertex type
  */
-public interface Graph extends Iterable<String> {
+public interface Graph<V> extends Iterable<V> {
 
     /**
      * Adds a vertex to the graph.
      *
      * @param vertex the vertex to add
      */
-    void addVertex(String vertex);
+    void addVertex(V vertex);
 
     /**
      * Removes a vertex and every edge incident to it.
      *
      * @param vertex the vertex to remove
      */
-    void removeVertex(String vertex);
+    void removeVertex(V vertex);
 
     /**
      * Adds a directed edge. Creates missing endpoints.
@@ -31,7 +33,7 @@ public interface Graph extends Iterable<String> {
      * @param from the source vertex
      * @param to the target vertex
      */
-    void addEdge(String from, String to);
+    void addEdge(V from, V to);
 
     /**
      * Removes the directed edge.
@@ -39,7 +41,7 @@ public interface Graph extends Iterable<String> {
      * @param from the source vertex
      * @param to the target vertex
      */
-    void removeEdge(String from, String to);
+    void removeEdge(V from, V to);
 
     /**
      * Returns the neighbors of a vertex.
@@ -48,21 +50,21 @@ public interface Graph extends Iterable<String> {
      * @return an immutable, alphabetically sorted list of neighbor names
      * @throws IllegalArgumentException if the vertex does not exist
      */
-    List<String> getNeighbors(String vertex);
+    List<V> getNeighbors(V vertex);
 
     /**
      * Returns all vertices in this graph.
      *
      * @return an immutable set of vertex names
      */
-    Set<String> getVertices();
+    Set<V> getVertices();
 
     /**
      * Returns all edges in this graph.
      *
      * @return an immutable set of edges
      */
-    Set<Edge> getEdges();
+    Set<Edge<V>> getEdges();
 
     /**
      * Reports whether the given vertex exists.
@@ -70,7 +72,7 @@ public interface Graph extends Iterable<String> {
      * @param vertex the vertex to test
      * @return {@code true} if the vertex exists
      */
-    boolean hasVertex(String vertex);
+    boolean hasVertex(V vertex);
 
     /**
      * Reports whether the given directed edge exists.
@@ -79,7 +81,7 @@ public interface Graph extends Iterable<String> {
      * @param to the target vertex
      * @return {@code true} if the edge exists
      */
-    boolean hasEdge(String from, String to);
+    boolean hasEdge(V from, V to);
 
     /**
      * Returns the number of vertices.
@@ -106,8 +108,22 @@ public interface Graph extends Iterable<String> {
      * @return a vertex iterator
      */
     @Override
-    default Iterator<String> iterator() {
+    default Iterator<V> iterator() {
         return getVertices().iterator();
+    }
+
+    /**
+     * Sorts the vertices topologically using the provided sorting strategy.
+     */
+    default List<V> topologicalSort(TopologicalSorter<V> sorter) {
+        return sorter.sort(this);
+    }
+
+    /**
+     * Sorts the vertices topologically using the default Kahn's algorithm.
+     */
+    default List<V> topologicalSort() {
+        return topologicalSort(new KahnTopologicalSorter<>());
     }
 
     /**
@@ -119,7 +135,7 @@ public interface Graph extends Iterable<String> {
      * @throws IOException if the file cannot be read
      * @throws IllegalArgumentException if the file is malformed
      */
-    static Graph read(Path path) throws IOException {
+    static Graph<String> read(Path path) throws IOException {
         return GraphReader.read(path);
     }
 }
