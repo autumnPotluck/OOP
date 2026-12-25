@@ -60,4 +60,11 @@ public abstract class Expression {
     public void print(PrintStream out) {
         out.print(this);
     }
+
+    /**
+     * Returns a simplified copy of this expression.
+     *
+     * @return the simplified expression
+     */
+    public abstract Expression simplify();
 }
