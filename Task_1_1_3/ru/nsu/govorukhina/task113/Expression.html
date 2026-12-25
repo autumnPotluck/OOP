@@ -68,6 +68,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#eval(java.util.Map)" tabindex="0">eval(Map)</a></li>
 <li><a href="#print()" tabindex="0">print()</a></li>
 <li><a href="#print(java.io.PrintStream)" tabindex="0">print(PrintStream)</a></li>
+<li><a href="#simplify()" tabindex="0">simplify()</a></li>
 </ol>
 </li>
 </ol>
@@ -147,6 +148,11 @@ loadScripts(document, 'script');</script>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#print(java.io.PrintStream)" class="member-name-link">print</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/PrintStream.html" title="class or interface in java.io" class="external-link">PrintStream</a>&nbsp;out)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Prints this expression to the given stream.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>abstract <a href="Expression.html" title="class in ru.nsu.govorukhina.task113">Expression</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#simplify()" class="member-name-link">simplify</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Returns a simplified copy of this expression.</div>
 </div>
 </div>
 </div>
@@ -261,6 +267,19 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>out</code> - the stream that receives the expression</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="simplify()">
+<h3>simplify</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public abstract</span>&nbsp;<span class="return-type"><a href="Expression.html" title="class in ru.nsu.govorukhina.task113">Expression</a></span>&nbsp;<span class="element-name">simplify</span>()</div>
+<div class="block">Returns a simplified copy of this expression.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the simplified expression</dd>
 </dl>
 </div>
 </section>
